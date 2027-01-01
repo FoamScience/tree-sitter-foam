@@ -10,16 +10,17 @@ jobs:
   build-and-test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: Setup MS build tools on Windows
         if: ${{ matrix.os == 'windows-latest' }}
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
         with:
           vs-version: 'latest'
 
@@ -27,13 +28,13 @@ jobs:
 
       - run: mv -force test/corpus_windows/* test/corpus/
         if: ${{ matrix.os == 'windows-latest' }}
-      - run: node_modules/.bin/tree-sitter test
+      # The .bin wrapper exits 0 when the CLI crashes, so call the executable itself.
+      - run: node_modules/tree-sitter-cli/tree-sitter test
+      - run: npm test
 
-      - uses: docker-practice/actions-setup-docker@master
-        if: ${{ matrix.os == 'ubuntu-latest' }}
       - run: node_modules/.bin/tree-sitter build --wasm
         if: ${{ matrix.os == 'ubuntu-latest' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ matrix.os == 'ubuntu-latest' }}
         with:
           name: wasm-file

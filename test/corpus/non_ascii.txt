@@ -1,0 +1,42 @@
+================================================================================
+Non-ASCII characters in strings, comments and identifiers
+================================================================================
+
+key "ü😀";
+// naïve 😀
+größe Größe;
+
+--------------------------------------------------------------------------------
+
+(foam
+  (key_value
+    (identifier)
+    (string_literal))
+  (comment)
+  (key_value
+    (identifier)
+    (identifier)))
+
+================================================================================
+Non-ASCII characters do not start an identifier
+================================================================================
+
+a 𪘀;
+b 中;
+c 􏿿;
+
+--------------------------------------------------------------------------------
+
+(foam
+  (key_value
+    (identifier)
+    (ERROR
+      (UNEXPECTED 195101)))
+  (key_value
+    (identifier)
+    (ERROR
+      (UNEXPECTED 20013)))
+  (key_value
+    (identifier)
+    (ERROR
+      (UNEXPECTED 1114111))))

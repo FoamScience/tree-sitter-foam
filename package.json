@@ -33,21 +33,21 @@
     "Makefile",
     "tree-sitter.json",
     "*.wasm",
-    "*.so"
+    "!bindings/node/*.so",
+    "!bindings/go/tD"
   ],
   "author": "Mohammed Elwardi Fadeli",
   "license": "MIT",
   "dependencies": {
     "node-addon-api": "^8.2.2",
-    "node-gyp": "^10.2.0",
-    "node-gyp-build": "^4.8.2",
-    "tree-sitter": "^0.22.0"
+    "node-gyp": "^12.1.0",
+    "node-gyp-build": "^4.8.2"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
-    "tree_sitter": {
+    "tree-sitter": {
       "optional": true
     }
   },
@@ -55,6 +55,7 @@
     "eslint": "^9.14.0",
     "eslint-config-google": "^0.14.0",
     "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
     "tree-sitter-cli": "^0.25.9",
     "web-tree-sitter": "github:wenkokke/web-tree-sitter#dev"
   }
